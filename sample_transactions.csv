@@ -1,0 +1,9 @@
+transaction_id,customer_name,account_number,amount
+TXN-1001,Aarav Sharma,ACC-100045,1250.50
+TXN-1002,Priya Nair,ACC-100089,4500.00
+TXN-1003,Rohan Verma,ACC-100112,890.75
+TXN-1004,Sneha Iyer,ACC-100156,3200.00
+TXN-1005,Vikram Patel,ACC-100201,750.25
+TXN-1006,Invalid Zero,ACC-100299,0
+TXN-1007,,ACC-100305,500.00
+TXN-1001,Duplicate Row,ACC-100410,120.00
