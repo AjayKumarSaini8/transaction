@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from app.config import normalize_database_url
+from app.config import normalize_database_url, parse_cors_origins
 from app.database import Base, get_db
 from app.main import app
 
@@ -53,6 +53,27 @@ def test_normalize_database_url():
     assert (
         normalize_database_url("postgresql://user:pass@host:5432/db?sslmode=require")
         == "postgresql+psycopg://user:pass@host:5432/db?sslmode=require"
+    )
+
+
+def test_cors_origins_and_vercel_regex(client: TestClient):
+    assert parse_cors_origins("https://demo.vercel.app/, http://localhost:5173/") == [
+        "https://demo.vercel.app",
+        "http://localhost:5173",
+    ]
+    assert parse_cors_origins("*") == ["*"]
+
+    preflight = client.options(
+        "/upload",
+        headers={
+            "Origin": "https://transaction-frontend.vercel.app",
+            "Access-Control-Request-Method": "POST",
+        },
+    )
+    assert preflight.status_code == 200
+    assert (
+        preflight.headers.get("access-control-allow-origin")
+        == "https://transaction-frontend.vercel.app"
     )
 
 

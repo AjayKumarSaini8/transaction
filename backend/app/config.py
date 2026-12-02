@@ -21,10 +21,14 @@ def normalize_database_url(raw_url: str | None) -> str:
 
 
 def parse_cors_origins(raw_origins: str | None) -> list[str]:
-    """Parse comma-separated CORS origins from environment."""
+    """Parse comma-separated CORS origins from environment, stripping trailing slashes."""
     if not raw_origins or not raw_origins.strip():
         return ["http://localhost:5173", "http://127.0.0.1:5173"]
-    origins = [origin.strip() for origin in raw_origins.split(",") if origin.strip()]
+    origins = [
+        origin.strip().rstrip("/") if origin.strip() != "*" else "*"
+        for origin in raw_origins.split(",")
+        if origin.strip()
+    ]
     return origins or ["*"]
 
 

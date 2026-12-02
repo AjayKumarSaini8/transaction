@@ -42,9 +42,14 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+allow_origin_regex = (
+    None if "*" in settings.cors_origins else r"^https://.*\.(vercel|netlify)\.app$"
+)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,
+    allow_origin_regex=allow_origin_regex,
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
